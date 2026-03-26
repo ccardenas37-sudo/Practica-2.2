@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad Práctica - JavaScript POO</title>
+</head>
+<body>
+    <script>
+        // Crear la Clase Usuario 
+        class Usuario {
+            constructor(nombre, edad, correo) {
+                this.nombre = nombre; 
+                this.edad = edad;     // 
+                this.correo = correo; 
+            }
+            mostrarInformacion() {
+                // Retorna la cadena de texto solicitada
+                return `Nombre: ${this.nombre}, Edad: ${this.edad}, Correo: ${this.correo}`;
+            }
+        }
+     //  Crear una Lista de Usuarios
+        class GestionUsuarios {
+            constructor() {
+                this.usuarios = []; 
+            }
+
+            agregarUsuario(nombre, edad, correo) {
+                const nuevoUsuario = new Usuario(nombre, edad, correo); 
+                this.usuarios.push(nuevoUsuario); 
+            }
+
+            mostrarUsuarios() {
+                // Usa map para obtener la info de cada objeto
+                
+                return this.usuarios.map(usuario => usuario.mostrarInformacion());
+            }
+
+            //  Eliminar un Usuario
+            eliminarUsuario(nombre) {
+                this.usuarios = this.usuarios.filter(usuario => usuario.nombre !== nombre); 
+            }
+
+            // Actualizar los datos de un usuario 
+            actualizarUsuario(nombre, nuevaEdad, nuevoCorreo) {
+                const usuario = this.usuarios.find(u => u.nombre === nombre);
+                if (usuario) {
+                    usuario.edad = nuevaEdad;
+                    usuario.correo = nuevoCorreo;
+                }
+            }
+
+            // Buscar un usuario por su nombre 
+            buscarUsuario(nombre) {
+                return this.usuarios.find(u => u.nombre === nombre);
+            }
+
+            // Filtrar los usuarios por nombre 
+            filtrarUsuarios(termino) {
+                return this.usuarios.filter(u => u.nombre.includes(termino));
+            }
+        }
+        // ejemplo para el reto
+        const sistemaUsuarios = new GestionUsuarios();
+
+        // Agregamos usuarios con nombres distintos
+        sistemaUsuarios.agregarUsuario("Cesar", 22, "Cesar@ucol.mx");
+        sistemaUsuarios.agregarUsuario("Alberto", 30, "beto@ucol.mx");
+        sistemaUsuarios.agregarUsuario("Lesly", 19, "lesly@ucol.mx");
+
+        //  Mostrar los usuarios
+        console.log(sistemaUsuarios.mostrarUsuarios()); 
+
+        // Eliminar un usuario
+        sistemaUsuarios.eliminarUsuario("Alberto"); 
+        console.log(sistemaUsuarios.mostrarUsuarios()); 
+
+        // cambiamos los datos y asi
+        sistemaUsuarios.actualizarUsuario("Lesly", 20, "Lesly_nueva@ucol.mx"); 
+        console.log(sistemaUsuarios.mostrarUsuarios()); 
+
+        //  Mostrar un usuario específico (para que se vea como tu foto)
+        console.log(sistemaUsuarios.buscarUsuario("Cesar")); 
+
+        // filtar con poco de nombre
+        console.log(sistemaUsuarios.filtrarUsuarios("Yo")); 
+    </script>
+</body>
+</html>
